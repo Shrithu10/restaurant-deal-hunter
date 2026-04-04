@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Deal Hunter</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🍽️</span>
+      <span class="logo-text">Restaurant <strong>Deal Hunter</strong></span>
+    </div>
+    <p class="tagline">Find the best discount across Swiggy · Zomato · Dineout · MagicPin</p>
+  </div>
+</header>
+
+<!-- ── SEARCH BAR ─────────────────────────────────────────────────────── -->
+<section class="search-section">
+  <div class="search-card glass">
+    <div class="search-grid">
+
+      <div class="field">
+        <label>Restaurant Name</label>
+        <input id="inp-restaurant" type="text" placeholder="e.g. Truffles, Barbeque Nation…" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label>City</label>
+        <input id="inp-city" type="text" placeholder="e.g. Bangalore, Mumbai…" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label>Order Type</label>
+        <select id="inp-type">
+          <option value="">Any</option>
+          <option value="delivery">Delivery</option>
+          <option value="dine-in">Dine-in</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Credit / Debit Cards</label>
+        <input id="inp-cards" type="text" placeholder="HDFC, SBI, ICICI…" autocomplete="off" />
+      </div>
+
+    </div>
+
+    <button id="btn-search" class="btn-primary" onclick="runSearch()">
+      <span id="btn-label">🔍 Hunt Deals</span>
+      <span id="btn-spinner" class="spinner hidden"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ── MAIN LAYOUT ────────────────────────────────────────────────────── -->
+<main class="main-layout" id="main-layout">
+
+  <!-- MAP PANEL -->
+  <aside class="map-panel glass" id="map-panel">
+    <div class="panel-header">
+      <h3>📍 Map View</h3>
+      <span id="map-subtitle" class="map-subtitle">Enter a city to see the map</span>
+    </div>
+    <div id="map"></div>
+    <div id="nearby-list" class="nearby-list"></div>
+  </aside>
+
+  <!-- RESULTS PANEL -->
+  <section class="results-panel" id="results-panel">
+    <div id="results-placeholder" class="placeholder">
+      <div class="placeholder-icon">🎯</div>
+      <p>Search for a restaurant above to see the best deals across all platforms.</p>
+    </div>
+    <div id="results-content" class="hidden"></div>
+  </section>
+
+</main>
+
+<!-- ── PLATFORM LEGEND ────────────────────────────────────────────────── -->
+<div class="platform-legend">
+  <span class="legend-dot" style="background:#FF5722"></span>Swiggy
+  <span class="legend-dot" style="background:#E23744"></span>Zomato
+  <span class="legend-dot" style="background:#1A73E8"></span>Dineout
+  <span class="legend-dot" style="background:#7C4DFF"></span>MagicPin
+</div>
+
+<script src="/js/map.js"></script>
+<script src="/js/results.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

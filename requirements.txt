@@ -1,7 +1,8 @@
 # Restaurant Deal Hunter — Python dependencies
-# All logic is implemented in the standard library.
-# The list below is intentionally minimal so the project runs without
-# any extra setup — just Python 3.10+.
+
+# Web server
+flask>=3.0.0
+flask-cors>=4.0.0
 
 # Testing
 pytest>=7.4.0
